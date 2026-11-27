@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заливка для риса</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 20px/1.5 system-ui, sans-serif; max-width: 420px; margin: 0 auto; padding: 24px 16px; }
+  input { font: inherit; width: 100%; box-sizing: border-box; padding: 12px; margin: 8px 0 16px; }
+  ol { padding-left: 1.4em; }
+  b { font-size: 1.2em; }
+</style>
+</head>
+<body>
+<label for="w">Вес сваренного риса, г</label>
+<input id="w" type="number" inputmode="decimal" min="0" placeholder="например, 100" autofocus>
+<ol id="out"></ol>
+<script>
+  const BASE_GRAMS = 6000; // рецепт рассчитан на 6 кг риса
+  const RECIPE = [
+    [100, "мл темного рисового уксуса"],
+    [300, "мл светлого рисового уксуса"],
+    [100, "гр сахара"],
+    [100, "гр соли"],
+  ];
+  const fmt = x => (+x.toFixed(2)).toString().replace(".", ",");
+  const w = document.getElementById("w"), out = document.getElementById("out");
+  w.oninput = () => {
+    const g = parseFloat(w.value);
+    out.innerHTML = g > 0
+      ? RECIPE.map(([a, u]) => `<li><b>${fmt(a * g / BASE_GRAMS)}</b> ${u}</li>`).join("")
+      : "";
+  };
+</script>
+</body>
+</html>
